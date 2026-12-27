@@ -29,10 +29,10 @@ MIN_SCORE = 2
 
 HELP_CUE_RE = re.compile(
     r"\?|"
-    r"\b(?:how do i|how to|how can i|what is|what are|what should|which|where do i|why is|why does|"
-    r"anyone|anybody|help|fix|please|pls|plz|issue|problem|stuck|broken|"
+    r"\b(?:how do i|how to|how can i|what is|what are|what should|which|where do i|why is|why does|why am i|"
+    r"anyone|anybody|any help|some help|help|help me|fix|please|pls|plz|issue|problem|stuck|broken|"
     r"not working|doesn'?t work|doesnt work|won'?t work|won'?t open|won'?t start|"
-    r"crash(?:ing|es)?|error)\b",
+    r"crash(?:ing|es)?|error(?:s)?)\b",
     re.IGNORECASE,
 )
 
@@ -45,7 +45,7 @@ CATEGORIES: tuple[Category, ...] = (
             (r"\b(?:advanced|premium|pro) (?:settings|config)\b", 2),
             (r"\bhumani[sz](?:e|ed|ing|ation)\b", 2),
             (r"\bhow (?:to |do i |can i )?(?:not )?(?:to )?get banned\b", 3),
-            (r"\b(?:avoid|prevent)(?:ing)? (?:a |getting |to get )?(?:ban|banned)\b", 3),
+            (r"\b(?:avoid|prevent|stop)(?:ing)? (?:a |getting |to get )?(?:ban|banned)\b", 3),
             (r"\b(?:not get|not getting|never get|never getting) (?:banned|ban)\b", 3),
             (r"\bban (?:safe|safety|risk|proof)\b", 2),
             (r"\b(?:get|getting|got) banned\b", 2),
@@ -58,8 +58,12 @@ CATEGORIES: tuple[Category, ...] = (
             (r"\bwhiff(?:s|ing|ed)?\b", 2),
             (r"\b(?:bot|it) (?:isn'?t|is not|ain'?t|not) playing (?:well|good|right)\b", 3),
             (r"\bnot playing (?:well|good)\b", 2),
-            (r"\bplaying (?:badly|poorly|bad|terrible)\b", 2),
-            (r"\bmiss(?:es|ing)? (?:easy )?(?:shots|balls|hits)\b", 1),
+            (r"\b(?:plays?|playing) (?:like )?(?:trash|shit|garbage|ass|bad|terrible|poorly|awful)\b", 2),
+            (
+                r"\bmiss(?:es|ing|ed)? (?:everything|every (?:shot|ball|hit|aerial)|easy (?:shots?|balls?|hits?)|"
+                r"shots?|balls?|hits?)\b",
+                2,
+            ),
         ),
         reply_template=(
             "{user} this is covered in our FAQ post {target} - it walks through the safest settings, "
@@ -71,23 +75,32 @@ CATEGORIES: tuple[Category, ...] = (
         title="RLC Not Working FIX!",
         patterns=_patterns(
             (
-                r"\brlc\b.{0,25}\b(?:not working|isn'?t working|stopped working|not opening|not starting|"
-                r"not injecting|not launching|not loading|broken|crash(?:ing|es)?|error|fail(?:s|ing|ed)?|"
-                r"stuck|frozen|freez(?:e|ing))\b",
+                r"\b(?:rlc|bot|ssnbot)\b.{0,30}\b(?:not working|isn'?t working|stopped working|not opening|"
+                r"not starting|not injecting|not launching|not loading|not responding|broken|crash(?:ing|es|ed)?|"
+                r"error(?:s)?|fail(?:s|ing|ed)?|stuck|frozen|freez(?:e|ing))\b",
                 3,
             ),
             (
-                r"\b(?:rlc|bot)\b (?:won'?t|doesn'?t|will not|does not|can'?t|cannot|isn'?t|is not) "
-                r"(?:open|start|launch|inject|work|run|load|connect)\b",
-                3,
+                r"\b(?:rlc|bot|ssnbot|it|this|nothing)\b.{0,10}\b(?:won'?t|doesn'?t|will not|does not|can'?t|"
+                r"cannot|isn'?t|is not|not) (?:open|start|launch|inject|work|working|run|load|connect|respond)\b",
+                2,
             ),
-            (r"\brlc\s+(?:fix|error|crash(?:ing|es)?|broken|issue|problem)\b", 2),
+            (r"\b(?:not|isn'?t|isnt|ain'?t) (?:working|responding)\b", 2),
+            (r"\bget (?:the |this )?(?:bot|rlc|it) (?:to )?(?:work|working|start|open|run|launch|inject)\b", 2),
+            (
+                r"\b(?:rlc|bot|ssnbot)\b.{0,30}\b(?:help|anyone|any help|please|pls|plz|anybody)\b|"
+                r"\b(?:help|anyone|any help|please|pls|plz|anybody)\b.{0,30}\b(?:rlc|bot|ssnbot)\b",
+                2,
+            ),
+            (r"\brlc\s+(?:fix|error(?:s)?|crash(?:ing|es)?|broken|issue|problem)\b", 2),
             (r"\bd[\s-]?control\b", 2),
             (r"\b(?:not|isn'?t) injecting\b", 3),
-            (r"\binject(?:or|ion|ing)?\b.{0,15}\b(?:fail(?:s|ed|ing)?|error|broken|not working)\b", 2),
-            (r"\b(?:bot|rlc)\b.{0,15}\b(?:stuck|freez(?:e|ing)|frozen)\b", 2),
-            (r"\bcrash(?:ing|es|ed)?\b", 2),
+            (r"\binject(?:or|ion|ing)?\b.{0,15}\b(?:fail(?:s|ed|ing)?|error(?:s)?|broken|not working)\b", 2),
+            (r"\b(?:bot|rlc)\b.{0,15}\b(?:stuck|freez(?:e|ing)|frozen|broken|dead|down|useless)\b", 2),
+            (r"\b(?:keeps? )?crash(?:ing|es|ed)?\b", 2),
+            (r"\berror(?:s)?\b", 2),
             (r"\bfix\b", 1),
+            (r"\b(?:rlc|bot|ssnbot)\b", 1),
         ),
         reply_template="{user} check out {target} for fixes when RLC won't open, inject or keeps crashing.",
     ),
@@ -104,7 +117,8 @@ CATEGORIES: tuple[Category, ...] = (
                 2,
             ),
             (r"\b(?:what|which) resolution\b", 2),
-            (r"\bresolution\b", 1),
+            (r"\bresolution\b", 2),
+            (r"\b(?:what|which) keys\b", 2),
             (r"\b(?:graphics|video|camera) settings\b", 2),
             (r"\bcamera\b", 1),
             (r"\b(?:graphics|video)\b", 1),

@@ -46,6 +46,37 @@ class MatchCategoryTests(unittest.TestCase):
         ):
             self.assertRoute(text, "controls")
 
+    def test_rlc_fix_casual_phrasings(self):
+        for text in (
+            "Hey, RLC isn't working. It keeps giving me errors when I try to launch it. Any help?",
+            "bot not working",
+            "help its not working",
+            "help rlc",
+            "any help with rlc please",
+            "bro the bot wont open",
+            "my bot keeps crashing when i try to launch",
+            "ssnbot is broken",
+            "how do i get the bot to work",
+            "RLC stopped working",
+            "it keeps giving me errors",
+        ):
+            self.assertRoute(text, "rlc_fix")
+
+    def test_ban_settings_casual_phrasings(self):
+        for text in (
+            "why does my bot miss everything",
+            "my bot plays like trash",
+            "how do i stop getting banned",
+        ):
+            self.assertRoute(text, "ban_settings")
+
+    def test_controls_casual_phrasings(self):
+        for text in (
+            "what keys do i press",
+            "whats the best resolution",
+        ):
+            self.assertRoute(text, "controls")
+
     def test_casual_chat_ignored(self):
         for text in (
             "hi guys",

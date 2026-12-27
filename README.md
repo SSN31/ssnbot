@@ -8,8 +8,8 @@ SSNBOT classifies each message with weighted keyword/regex rules and replies dir
 
 | Category | FAQ post | Example triggers |
 | --- | --- | --- |
-| Settings, humanisation & ban safety | "How not to get Banned in Rocket League" (`BAN_SETTINGS_THREAD_ID`) | best settings, humanisation, how not to get banned, shaking, whiffs, advanced/premium settings, bot isn't playing well |
-| RLC not working / errors | "RLC Not Working FIX!" (`FIX_THREAD_ID`) | RLC not working, bot won't open, fix, dControl, crashing, not injecting |
+| Settings, humanisation & ban safety | "How not to get Banned in Rocket League" (`BAN_SETTINGS_THREAD_ID`) | best settings, humanisation, how not to get banned, shaking, whiffs, advanced/premium settings, bot isn't playing well, plays like trash, misses everything |
+| RLC not working / errors | "RLC Not Working FIX!" (`FIX_THREAD_ID`) | RLC not working, bot won't open, bot not working, help its not working, keeps giving me errors, dControl, crashing, not injecting, help rlc |
 | Controls, resolution & graphics | "ROCKET LEAGUE CONTROLS" (`CONTROLS_THREAD_ID`) | what controls, keybinds, what resolution, graphics/camera/video settings |
 
 If a thread id isn't configured, the reply links the FAQ channel (`FAQ_CHANNEL_ID`) instead.
