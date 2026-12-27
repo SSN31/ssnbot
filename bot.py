@@ -17,6 +17,10 @@ INTENTS.message_content = True
 
 REPLYABLE_MESSAGE_TYPES = {discord.MessageType.default, discord.MessageType.reply}
 
+TEXT_CHANNEL_TYPES: tuple[type, ...] = tuple(
+    cls for cls in (discord.TextChannel, getattr(discord, "NewsChannel", None)) if cls is not None
+)
+
 
 class SsnBot(discord.Client):
     def __init__(self, settings: Settings) -> None:
@@ -85,7 +89,7 @@ class SsnBot(discord.Client):
             return False
         if self.settings.support_channel_ids:
             return channel.id in self.settings.support_channel_ids
-        return isinstance(channel, (discord.TextChannel, discord.NewsChannel))
+        return isinstance(channel, TEXT_CHANNEL_TYPES)
 
     def _is_staff(self, member: discord.Member) -> bool:
         if self.settings.staff_role_ids and any(role.id in self.settings.staff_role_ids for role in member.roles):
